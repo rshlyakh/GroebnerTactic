@@ -956,7 +956,7 @@ elab "basis" : tactic  => withLegacyTransparency do
       let parsedTermsArray ← arr.mapM mkPolyListTerm
 
       evalTactic (← `(tactic|
-        rw [MonomialOrder.IsGroebnerBasis.isGroebnerBasis_iff_isRemainder_sPolynomial_zero]
+        rw [MonomialOrder.IsGroebnerBasis.iff_isRemainder_sPolynomial_zero]
       ))
       evalTactic (← `(tactic|
         simp only [Fin.isValue, Subtype.forall, Set.mem_insert_iff, Set.mem_singleton_iff,
