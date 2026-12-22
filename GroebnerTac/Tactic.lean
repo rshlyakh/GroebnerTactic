@@ -1213,7 +1213,8 @@ elab "base" : tactic  => withLegacyTransparency do
       evalTactic (← `(tactic|{
         have h_gb :
         lex.IsGroebnerBasis ($basis_term : Set $polyType) (Ideal.span ($basis_term)) := by
-          first | (solve | simp) | basis
+          try simp [-_root_.Ideal.span_singleton_one]
+          all_goals basis
         have h_ideal : Ideal.span ($basis_term : Set $polyType) = $ideal_term := by
           first | (solve | simp) | idealeq
         simpa only [h_ideal] using h_gb
