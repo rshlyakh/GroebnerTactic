@@ -3,6 +3,7 @@
 # Output : The coeffs of the linear combination of `f` in `I` with respect to `J` and the linear combination of `g` in `J` with respect to `I`
 import re
 import argparse
+import sys
 import json
 
 from sympy import symbols, Poly, QQ, reduced
@@ -208,7 +209,7 @@ if __name__ == "__main__":
         vars_list = extract_vars(args.generator1, args.generator2)
 
         if not vars_list:
-            raise ValueError("We can not find any variable in the input polynomial")
+            vars_list = ["X_0"]
 
         # Create SymPy symbols
         vars_symbols = symbols(vars_list)
@@ -236,7 +237,7 @@ if __name__ == "__main__":
         G2 = parse_polynomials(vars_symbols, generator_2, domain)
 
         if not G1 or not G2:
-            print("\n[!!! Warning !!!] One or both generator lists are empty. Cannot proceed with representation calculation.")
+            print("\n[!!! Warning !!!] One or both generator lists are empty. Cannot proceed with representation calculation.", file=sys.stderr)
             print(json.dumps([[], []]))
         else:
             # Find representations

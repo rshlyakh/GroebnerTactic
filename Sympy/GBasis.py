@@ -84,8 +84,7 @@ if __name__ == "__main__":
         vars_list = extract_vars(args.set)
 
         if not vars_list:
-            sys.stderr.write("[ERROR]: No variables found in input.\n")
-            sys.exit(1)
+            vars_list = ["X_0"]
 
         # 2. Create Symbols and Domain
         vars_symbols = symbols(vars_list)
