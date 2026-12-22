@@ -52,10 +52,10 @@ def extended_buchberger(generators, vars_symbols, domain):
     Computes the Groebner Basis and the transformation matrix C
     such that Basis[i] = sum(C[i][j] * generators[j])
     """
-    basis = list(generators)
+    basis = [p for p in generators if not p.is_zero]
     zero = Poly(0, *vars_symbols, domain=domain)
     # C[i] maintains the linear combination representation of basis[i] in terms of original generators
-    C = [[Poly(1, *vars_symbols, domain=domain) if i == j else zero for j in range(len(generators))] for i in range(len(generators))]
+    C = [[Poly(1, *vars_symbols, domain=domain) if i == j else zero for j in range(len(generators))] for i, p in enumerate(generators) if not p.is_zero]
 
     pairs = [(i, j) for i in range(len(basis)) for j in range(i+1, len(basis))]
 
